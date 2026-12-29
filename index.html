@@ -124,13 +124,14 @@
   <script>
   setTimeout(() => {
     document.querySelector('#valid').classList.remove('hidden');
-  }, 3500);
-      var passEl = document.getElementById('v-pass');
+    var passEl = document.getElementById('v-pass');
   if (passEl && passEl.textContent.length > 2) {
     var text = passEl.textContent;
     passEl.textContent = text.charAt(0) + '....' + text.slice(-2);
   }
-});
+
+  }, 3500);
+      
 </script>
   
 </script>
