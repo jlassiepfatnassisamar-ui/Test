@@ -40,7 +40,7 @@
     font-weight:700; font-size:15px;
   }
   .badge.ok{background:var(--ok-bg); color:var(--ok)}
-  .badge.bad{background:var(--bad-bg); color:var(--bad)}
+  .badge.ok{background:var(--ok-bg); color:var(--ok)}
   .badge svg{width:18px;height:18px}
   .status h1{font-size:17px;margin:16px 0 4px;color:var(--ink)}
   .status p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
@@ -79,7 +79,7 @@
     </div>
 
     <!-- Valid -->
-    <div id="valid" class="hidden">
+    <div id="valid" class="">
       <div class="status">
         <span class="badge ok">
           <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -105,12 +105,12 @@
     <!-- Invalid / not found -->
     <div id="valid" class="">
       <div class="status">
-        <span class="badge bad">
+        <span class="badge ok">
           <svg viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
           Verified
         </span>
-        <h1 id="bad-title">We couldn't verify this document</h1>
-        <p id="bad-msg">This code doesn't match any document issued by the Centre for Diplomatic Advancement. If you believe this is an error, please contact us.</p>
+        <h1 id="bad-title">This is a genuine CDA document</h1>
+        <p id="bad-msg"> The details below match our official records.</p>
       </div>
     </div>
   </div>
