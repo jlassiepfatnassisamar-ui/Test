@@ -74,7 +74,7 @@
     <div id="brandFallback" class="fallback hidden">Centre for Diplomatic Advancement</div>
   </div>
 
-  <div class="card hidden">
+  <div class="card">
     <!-- Loading -->
     <div id="loading" class="status">
       <div class="spinner"></div>
@@ -83,7 +83,7 @@
     </div>
 
     <!-- Valid -->
-    <div id="valid" class="">
+    <div id="valid" class="hidden">
       <div class="status">
         <span class="badge ok">
           <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -123,7 +123,7 @@
 </body>
   <script>
   setTimeout(() => {
-    document.querySelector('.card').classList.remove('hidden');
+    document.querySelector('#valid').classList.remove('hidden');
   }, 3500);
 </script>
 
