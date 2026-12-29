@@ -120,6 +120,11 @@
     Passport numbers are shown partially masked for privacy.
   </p>
 
- 
+ <script>
+  setTimeout(function() {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('valid').classList.remove('hidden');
+  }, 3000);
+ </script>
 </body>
 </html>
