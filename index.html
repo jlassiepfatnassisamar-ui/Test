@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Delegate Verification · Centre for Diplomatic Advancement</title>
+<style>
+  :root{
+    --navy:#223645;        /* CDA primary */
+    --navy-700:#1a2a36;
+    --ink:#223645;
+    --muted:#6b7785;
+    --line:#e7ebef;
+    --bg:#eef1f4;
+    --ok:#137a4e;
+    --ok-bg:#e7f4ec;
+    --bad:#b3261e;
+    --bad-bg:#fce9e7;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink);
+    min-height:100vh; display:flex; flex-direction:column; align-items:center;
+    padding:24px 16px 40px;
+  }
+  .brand{display:flex;flex-direction:column;align-items:center;gap:14px;margin:8px 0 22px}
+  .brand img{height:56px;width:auto;object-fit:contain}
+  .brand .fallback{font-weight:800;font-size:18px;color:var(--navy);text-align:center;letter-spacing:.2px}
+  .card{
+    width:100%; max-width:440px; background:var(--card); border:1px solid var(--line);
+    border-radius:18px; box-shadow:0 10px 30px rgba(34,54,69,.08); overflow:hidden;
+  }
+  .status{padding:26px 24px; text-align:center; border-bottom:1px solid var(--line)}
+  .badge{
+    display:inline-flex; align-items:center; gap:9px; padding:9px 16px; border-radius:999px;
+    font-weight:700; font-size:15px;
+  }
+  .badge.ok{background:var(--ok-bg); color:var(--ok)}
+  .badge.bad{background:var(--bad-bg); color:var(--bad)}
+  .badge svg{width:18px;height:18px}
+  .status h1{font-size:17px;margin:16px 0 4px;color:var(--ink)}
+  .status p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+  .rows{padding:8px 24px 20px}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .row .k{color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
+  .row .v{color:var(--ink);font-size:15px;font-weight:600;text-align:right;word-break:break-word}
+  .event{
+    margin:0 24px 22px; background:#f4f7f9; border:1px solid var(--line); border-radius:12px;
+    padding:13px 16px; text-align:center;
+  }
+  .event .lbl{font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .event .val{font-size:15px;font-weight:700;color:var(--navy);margin-top:3px}
+  .event .cat{display:none;margin-top:9px;padding:5px 12px;border-radius:999px;background:#e7edf3;color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.02em}
+  .foot{color:var(--muted);font-size:12px;text-align:center;margin:20px auto 0;max-width:440px;line-height:1.55}
+  .spinner{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--navy);border-radius:50%;
+    margin:6px auto 0;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+  <div class="brand">
+    <img id="logo" src="https://thecda.co/wp-content/uploads/2024/06/The-CDA-Centre-for-Diplomatic-Advancement.png"
+         alt="Centre for Diplomatic Advancement" onerror="this.style.display='none';document.getElementById('brandFallback').style.display='block'">
+    <div id="brandFallback" class="fallback hidden">Centre for Diplomatic Advancement</div>
+  </div>
+
+  <div class="card">
+    <!-- Loading -->
+    <div id="loading" class="status">
+      <div class="spinner"></div>
+      <h1 style="margin-top:16px">Checking this document…</h1>
+      <p>Verifying with the Centre for Diplomatic Advancement.</p>
+    </div>
+
+    <!-- Valid -->
+    <div id="valid" class="hidden">
+      <div class="status">
+        <span class="badge ok">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Verified
+        </span>
+        <h1>This is a genuine CDA document</h1>
+        <p>The details below match our official records.</p>
+      </div>
+      <div class="event">
+        <div class="lbl">Event</div>
+        <div class="val" id="v-event">—</div>
+        <div class="cat" id="v-category"></div>
+      </div>
+      <div class="rows">
+        <div class="row"><span class="k">Delegate</span><span class="v" id="v-name">Rami</span></div>
+        <div class="row" id="row-ref"><span class="k">Reference</span><span class="v" id="v-ref">2026RT12</span></div>
+        <div class="row" id="row-nat"><span class="k">Nationality</span><span class="v" id="v-nat">Algeiran</span></div>
+        <div class="row" id="row-pass"><span class="k">Passport</span><span class="v" id="v-pass">R123456</span></div>
+        <div class="row"><span class="k">Issued by</span><span class="v" id="v-org">Centre for Diplomatic Advancement</span></div>
+      </div>
+    </div>
+
+    <!-- Invalid / not found -->
+    <div id="invalid" class="hidden">
+      <div class="status">
+        <span class="badge bad">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          Not verified
+        </span>
+        <h1 id="bad-title">We couldn't verify this document</h1>
+        <p id="bad-msg">This code doesn't match any document issued by the Centre for Diplomatic Advancement. If you believe this is an error, please contact us.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot">
+    This page confirms whether a document was issued by the Centre for Diplomatic Advancement.
+    Passport numbers are shown partially masked for privacy.
+  </p>
+
+<script>
+  // CDA verification backend (Google Apps Script web app).
+  var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx5A7KqZLT0msdPTiw-BZXvRuYZR30jI9zueR1JI3eV5aI8izkJnpJ3zlnWS3m7xqpf/exec";
+
+  function qs(name){
+    var m = new RegExp('[?&]' + name + '=([^&]+)').exec(window.location.search);
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  // Token can arrive as ?t=... or as the last path segment /d/TOKEN
+  function getToken(){
+    var t = qs('t');
+    if (t) return t;
+    var parts = window.location.pathname.split('/').filter(Boolean);
+    var last = parts[parts.length - 1] || '';
+    if (last && last.indexOf('.') === -1 && last !== 'd') return last;
+    return '';
+  }
+
+  function show(id){
+    ['loading','valid','invalid'].forEach(function(x){
+      document.getElementById(x).classList.toggle('hidden', x !== id);
+    });
+  }
+  function setRow(rowId, valId, value){
+    var v = (value || '').trim();
+    document.getElementById(valId).textContent = v || '—';
+    if (rowId) document.getElementById(rowId).style.display = v ? 'flex' : 'none';
+  }
+
+  function render(data){
+    if (!data || !data.valid){
+      show('invalid');
+      return;
+    }
+    document.getElementById('v-event').textContent = data.event || 'Centre for Diplomatic Advancement';
+    var cat = document.getElementById('v-category');
+    if (data.category) { cat.textContent = data.category; cat.style.display = 'inline-block'; } else { cat.style.display = 'none'; }
+    setRow(null, 'v-name', data.name);
+    setRow('row-ref',  'v-ref',  data.reference);
+    setRow('row-nat',  'v-nat',  data.nationality);
+    setRow('row-pass', 'v-pass', data.passportMasked);
+    document.getElementById('v-org').textContent = data.org || 'Centre for Diplomatic Advancement';
+    show('valid');
+  }
+
+  function fail(msg){
+    document.getElementById('bad-msg').textContent = msg;
+    show('invalid');
+  }
+
+  // JSONP call — avoids all cross-origin/CORS setup with Apps Script.
+  window.__cdaCb = function(data){ render(data); };
+  function verify(token){
+    if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('PASTE_') === 0){
+      fail('This verification page is not configured yet.');
+      return;
+    }
+    var s = document.createElement('script');
+    var sep = APPS_SCRIPT_URL.indexOf('?') === -1 ? '?' : '&';
+    s.src = APPS_SCRIPT_URL + sep + 't=' + encodeURIComponent(token) + '&callback=__cdaCb';
+    s.onerror = function(){ fail('We could not reach the verification service. Please try again.'); };
+    // Safety timeout
+    var done = false;
+    var orig = window.__cdaCb;
+    window.__cdaCb = function(d){ done = true; orig(d); };
+    setTimeout(function(){ if(!done) fail('The verification service did not respond. Please try again.'); }, 12000);
+    document.body.appendChild(s);
+  }
+
+  (function init(){
+    var token = getToken();
+    if (!token){
+      document.getElementById('bad-title').textContent = 'No document code found';
+      fail('This link is missing its verification code. Please scan the QR code on the document again.');
+      return;
+    }
+    verify(token);
+  })();
+</script>
+</body>
+</html>
